@@ -479,29 +479,6 @@ video.exp-media {
     letter-spacing: 2px;
 }
 
-/* ===== DISABLE PARTICLE BACKGROUND ===== */
-
-.bg-canvas,
-.bg-canvas canvas,
-#particles-js,
-#tsparticles,
-canvas#bg,
-canvas#particles,
-body > canvas {
-    display: none !important;
-    animation: none !important;
-    visibility: hidden !important;
-}
-
-/* Disable background movement */
-.page-glow,
-.glow-one,
-.glow-two {
-    animation: none !important;
-    transform: none !important;
-    translate: none !important;
-}
-
 /* Hero card, orbit lines and chips stay still */
 .portrait-card,
 .orbit,
@@ -627,4 +604,45 @@ body > canvas {
     transform: translateY(-5px);
     background: linear-gradient(135deg, var(--purple), var(--pink));
     box-shadow: 0 8px 25px #a78bfa40;
+}
+
+/* ===== Header sentiasa nampak di atas walaupun scroll ===== */
+body{padding-top:82px}
+.site-header{
+  position:fixed;
+  top:0;left:0;right:0;
+  margin:0 auto;
+  z-index:90;
+  border-bottom:0;
+}
+/* latar belakang separa lutsinar supaya kandungan tak bertindih dengan menu */
+.site-header::before{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;
+  left:50%;
+  width:100vw;
+  transform:translateX(-50%);
+  background:rgba(9,11,24,.85);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  z-index:-1;
+}
+@media(max-width:700px){
+  body{padding-top:70px}
+}
+
+/* Chip Photography & Badminton tak menutup tulisan pada kad profil */
+.chip-camera{
+  top:140px;
+  right:-24px;
+}
+.chip-sport{
+  bottom:150px;
+  left:-24px;
+}
+@media(max-width:700px){
+  .chip-camera{top:120px;right:-6px}
+  .chip-sport{bottom:130px;left:-6px}
 }
